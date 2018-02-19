@@ -12,6 +12,8 @@ Python bindings provide easy and comfortable way how to use `yaramod` in your Py
 * Modifying lists or dictionaries returned by methods/properties do not directly modify the contents of object which it comes from. Use dedicated methods for it.
 * Methods which expect `std::vector` as parameter can be given `list` object in Python.
 * Methods which expect `std::istream` as parameter can be given `str` object in Python.
+* Methods which expect variadic arguments can be given variadic arguments in Python too.
+* Methods which expect pointer/reference to the object can be given the instance of that class in Python. However, be advised that there is much more copying going on when using Python bindings. This is most noticeable when using `YaraFileBuilder.with_rule()`. This method would not copy in C++, it would move the given `Rule` but in Python it is being copied. So even if you end up with valid `Rule` instance after calling `with_rule()`, you should no longer use it because any modification to it would not be reflected in the `YaraFileBuilder`.
 
 ## Bindings tables
 
@@ -188,6 +190,101 @@ Python bindings provide easy and comfortable way how to use `yaramod` in your Py
 | C++           | Python        |
 | ------------- | ------------- |
 | `RegexpExpression::getRegexpString()`      | `RegexpExpression.regexp_string` |
+
+### Builder bindings
+
+#### YaraFileBuilder
+| C++           | Python        |
+| ------------- | ------------- |
+| `YaraFileBuilder::get()`      | `YaraFileBuilder.get()` |
+| `YaraFileBuilder::withModule()`      | `YaraFileBuilder.with_module()` |
+| `YaraFileBuilder::withRule()`      | `YaraFileBuilder.with_rule()` |
+
+#### YaraRuleBuilder
+| C++           | Python        |
+| ------------- | ------------- |
+| `YaraRuleBuilder::get()`      | `YaraRuleBuilder.get()` |
+| `YaraRuleBuilder::withName()`      | `YaraRuleBuilder.with_name()` |
+| `YaraRuleBuilder::withModifier()`      | `YaraRuleBuilder.with_modifier()` |
+| `YaraRuleBuilder::withTag()`      | `YaraRuleBuilder.with_tag()` |
+| `YaraRuleBuilder::withStringMeta()`      | `YaraRuleBuilder.with_string_meta()` |
+| `YaraRuleBuilder::withIntMeta()`      | `YaraRuleBuilder.with_int_meta()` |
+| `YaraRuleBuilder::withUIntMeta()`      | `YaraRuleBuilder.with_uint_meta()` |
+| `YaraRuleBuilder::withHexIntMeta()`      | `YaraRuleBuilder.with_hex_int_meta()` |
+| `YaraRuleBuilder::withBoolMeta()`      | `YaraRuleBuilder.with_bool_meta()` |
+| `YaraRuleBuilder::withPlainString()`      | `YaraRuleBuilder.with_plain_string()` |
+| `YaraRuleBuilder::withHexString()`      | `YaraRuleBuilder.with_hex_string()` |
+| `YaraRuleBuilder::withRegexp()`      | `YaraRuleBuilder.with_regexp()` |
+| `YaraRuleBuilder::withCondition()`      | `YaraRuleBuilder.with_condition()` |
+
+
+#### YaraExpressionBuilder
+| C++           | Python        |
+| ------------- | ------------- |
+| `YaraExpressionBuilder::get()`      | `YaraExpressionBuilder.get()` |
+| `YaraExpressionBuilder::operator~()`      | `YaraExpressionBuilder.__invert__()` |
+| `YaraExpressionBuilder::operator-()`      | `YaraExpressionBuilder.__neg__()` |
+| `YaraExpressionBuilder::operator==()`      | `YaraExpressionBuilder.__eq__()` |
+| `YaraExpressionBuilder::operator!=()`      | `YaraExpressionBuilder.__ne__()` |
+| `YaraExpressionBuilder::operator<()`      | `YaraExpressionBuilder.__lt__()` |
+| `YaraExpressionBuilder::operator>()`      | `YaraExpressionBuilder.__gt__()` |
+| `YaraExpressionBuilder::operator<=()`      | `YaraExpressionBuilder.__le__()` |
+| `YaraExpressionBuilder::operator>=()`      | `YaraExpressionBuilder.__ge__()` |
+| `YaraExpressionBuilder::operator+()`      | `YaraExpressionBuilder.__add__()` |
+| `YaraExpressionBuilder::operator-()`      | `YaraExpressionBuilder.__sub__()` |
+| `YaraExpressionBuilder::operator*()`      | `YaraExpressionBuilder.__mul__()` |
+| `YaraExpressionBuilder::operator/()`      | `YaraExpressionBuilder.__truediv__()` |
+| `YaraExpressionBuilder::operator%()`      | `YaraExpressionBuilder.__mod__()` |
+| `YaraExpressionBuilder::operator^()`      | `YaraExpressionBuilder.__xor__()` |
+| `YaraExpressionBuilder::operator&()`      | `YaraExpressionBuilder.__and__()` |
+| `YaraExpressionBuilder::operator\|()`      | `YaraExpressionBuilder.__or__()` |
+| `YaraExpressionBuilder::operator<<()`      | `YaraExpressionBuilder.__lshift__()` |
+| `YaraExpressionBuilder::operator>>()`      | `YaraExpressionBuilder.__rshift__()` |
+| `YaraExpressionBuilder::operator()()`      | `YaraExpressionBuilder.__call__()` |
+| `YaraExpressionBuilder::operator[]()`      | `YaraExpressionBuilder.__getitem__()` |
+| `YaraExpressionBuilder::access()`      | `YaraExpressionBuilder.access()` |
+| `YaraExpressionBuilder::contains()`      | `YaraExpressionBuilder.contains()` |
+| `YaraExpressionBuilder::matches()`      | `YaraExpressionBuilder.matches()` |
+| `YaraExpressionBuilder::readInt8()`      | `YaraExpressionBuilder.read_int8()` |
+| `YaraExpressionBuilder::readInt16()`      | `YaraExpressionBuilder.read_int16()` |
+| `YaraExpressionBuilder::readInt32()`      | `YaraExpressionBuilder.read_int32()` |
+| `YaraExpressionBuilder::readUInt8()`      | `YaraExpressionBuilder.read_uint8()` |
+| `YaraExpressionBuilder::readUInt16()`      | `YaraExpressionBuilder.read_uint16()` |
+| `YaraExpressionBuilder::readUInt32()`      | `YaraExpressionBuilder.read_uint32()` |
+| `YaraExpressionBuilder::operator!()`      | `not_()` |
+
+#### Expression builder functions
+
+| C++           | Python        |
+| ------------- | ------------- |
+| `set()`      | `set()` |
+| `range()`      | `range()` |
+| `conjunction()`      | `conjunction()` |
+| `disjunction()`      | `disjunction()` |
+| `filesize()`      | `filesize()` |
+| `entrypoint()`      | `entrypoint()` |
+| `all()`      | `all()` |
+| `any()`      | `any()` |
+| `them()`      | `them()` |
+| `regexp()`      | `regexp()` |
+
+#### YaraHexStringBuilder
+| C++           | Python        |
+| ------------- | ------------- |
+| `YaraHexStringBuilder::get()`      | `YaraHexStringBuilder.get()` |
+| `YaraExpressionBuilder::add()`      | `YaraHexStringBuilder.add()` |
+
+#### Hex string builder functions
+| C++           | Python        |
+| ------------- | ------------- |
+| `wildcard()`      | `wildcard()` |
+| `wildcardLow()`      | `wildcard_low()` |
+| `wildcardHigh()`      | `wildcard_high()` |
+| `jumpVarying()`      | `jump_varying()` |
+| `jumpFixed()`      | `jump_fixed()` |
+| `jumpVaryingRange()`      | `jump_varying_range()` |
+| `jumpRange()`      | `jump_range()` |
+| `alt()`      | `alt()` |
 
 ### Visitor bindings
 
