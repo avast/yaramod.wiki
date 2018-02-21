@@ -52,6 +52,7 @@ Python bindings provide easy and comfortable way how to use `yaramod` in your Py
 | `Rule::getCondition()` | `Rule.condition`     |
 | `Rule::setCondition()` | `Rule.condition`     |
 | `Rule::removeString()` | `Rule.remove_string()`     |
+| `Rule::getMetaWithName()` | `Rule.get_meta_with_name()`     |
 
 #### Rule::Location
 | C++           | Python        |
