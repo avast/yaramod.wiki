@@ -33,7 +33,9 @@ Python bindings provide easy and comfortable way how to use `yaramod` in your Py
 | `YaraFile::getRules()`      | `YaraFile.rules`      |
 | `YaraFile::getImports()` | `YaraFile.imports`     |
 | `YaraFile::findSymbol()` | `YaraFile.find_symbol()`     |
+| `YaraFile::insertRule()` | `YaraFile.add_rule()`     |
 | `YaraFile::insertRule()` | `YaraFile.insert_rule()`     |
+| `YaraFile::removeRules()` | `YaraFile.remove_rules()`     |
 | `YaraFile::removeImports()` | `YaraFile.remove_imports()`     |
 
 #### Rule
@@ -83,6 +85,11 @@ Python bindings provide easy and comfortable way how to use `yaramod` in your Py
 | `String::isNocase()` | `String.is_nocase`     |
 | `String::getModifiersText()` | `String.modifiers_text`     |
 
+#### Regexp
+| C++           | Python        |
+| ------------- | ------------- |
+| `Regexp::getSuffixModifiers()`      | `Regexp.suffix_modifiers` |
+
 #### Symbol
 | C++           | Python        |
 | ------------- | ------------- |
@@ -102,28 +109,53 @@ Python bindings provide easy and comfortable way how to use `yaramod` in your Py
 #### Expression
 | C++           | Python        |
 | ------------- | ------------- |
+| `Expression::accept()`      | `Expression.accept()` |
 | `Expression::getText()`      | `Expression.text` |
 | `Expression::getText()`      | `Expression.get_text()` |
+
+#### StringExpression
+| C++           | Python        |
+| ------------- | ------------- |
+| `StringExpression::getId()`      | `StringExpression.id` |
+| `StringExpression::setId()`      | `StringExpression.id` |
+
+#### StringWildcardExpression
+| C++           | Python        |
+| ------------- | ------------- |
+| `StringWildcardExpression::getId()`      | `StringWildcardExpression.id` |
+| `StringWildcardExpression::setId()`      | `StringWildcardExpression.id` |
 
 #### StringAtExpression
 | C++           | Python        |
 | ------------- | ------------- |
+| `StringAtExpression::getId()`      | `StringAtExpression.id` |
+| `StringAtExpression::setId()`      | `StringAtExpression.id` |
 | `StringAtExpression::getAtExpression()`      | `StringAtExpression.at_expr` |
+| `StringAtExpression::setAtExpression()`      | `StringAtExpression.at_expr` |
 
 #### StringInRangeExpression
 | C++           | Python        |
 | ------------- | ------------- |
+| `StringInRangeExpression::getId()`      | `StringInRangeExpression.id` |
+| `StringInRangeExpression::setId()`      | `StringInRangeExpression.id` |
 | `StringInRangeExpression::getRangeExpression()`      | `StringInRangeExpression.range_expr` |
+| `StringInRangeExpression::setRangeExpression()`      | `StringInRangeExpression.range_expr` |
 
 #### StringOffsetExpression
 | C++           | Python        |
 | ------------- | ------------- |
+| `StringOffsetExpression::getId()`      | `StringOffsetExpression.id` |
+| `StringOffsetExpression::setId()`      | `StringOffsetExpression.id` |
 | `StringOffsetExpression::getIndexExpression()`      | `StringOffsetExpression.index_expr` |
+| `StringOffsetExpression::setIndexExpression()`      | `StringOffsetExpression.index_expr` |
 
 #### StringLengthExpression
 | C++           | Python        |
 | ------------- | ------------- |
+| `StringLengthExpression::getId()`      | `StringLengthExpression.id` |
+| `StringLengthExpression::setId()`      | `StringLengthExpression.id` |
 | `StringLengthExpression::getIndexExpression()`      | `StringLengthExpression.index_expr` |
+| `StringLengthExpression::setIndexExpression()`      | `StringLengthExpression.index_expr` |
 
 #### UnaryOpExpression
 | C++           | Python        |
@@ -161,19 +193,28 @@ Python bindings provide easy and comfortable way how to use `yaramod` in your Py
 | C++           | Python        |
 | ------------- | ------------- |
 | `StructAccessExpression::getStructure()`      | `StructAccessExpression.structure` |
+| `StructAccessExpression::setStructure()`      | `StructAccessExpression.structure` |
 
 #### ArrayAccessExpression
 | C++           | Python        |
 | ------------- | ------------- |
 | `ArrayAccessExpression::getArray()`      | `ArrayAccessExpression.array` |
+| `ArrayAccessExpression::setArray()`      | `ArrayAccessExpression.array` |
 | `ArrayAccessExpression::getAccessor()`      | `ArrayAccessExpression.acessor` |
+| `ArrayAccessExpression::setAccessor()`      | `ArrayAccessExpression.acessor` |
 
 #### FunctionCallExpression
 | C++           | Python        |
 | ------------- | ------------- |
 | `FunctionCallExpression::getFunction()`      | `FunctionCallExpression.function` |
+| `FunctionCallExpression::setFunction()`      | `FunctionCallExpression.function` |
 | `FunctionCallExpression::getArguments()`      | `FunctionCallExpression.arguments` |
 | `FunctionCallExpression::setArguments()`      | `FunctionCallExpression.arguments` |
+
+#### LiteralExpression
+| C++           | Python        |
+| ------------- | ------------- |
+| `LiteralExpression::getValue()`      | `LiteralExpression.value` |
 
 #### ParenthesesExpression
 | C++           | Python        |
@@ -185,12 +226,15 @@ Python bindings provide easy and comfortable way how to use `yaramod` in your Py
 | C++           | Python        |
 | ------------- | ------------- |
 | `IntFunctionExpression::getFunction()`      | `IntFunctionExpression.function` |
+| `IntFunctionExpression::setFunction()`      | `IntFunctionExpression.function` |
 | `IntFunctionExpression::getArguments()`      | `IntFunctionExpression.arguments` |
+| `IntFunctionExpression::setArguments()`      | `IntFunctionExpression.arguments` |
 
 #### RegexpExpression
 | C++           | Python        |
 | ------------- | ------------- |
 | `RegexpExpression::getRegexpString()`      | `RegexpExpression.regexp_string` |
+| `RegexpExpression::setRegexpString()`      | `RegexpExpression.regexp_string` |
 
 ### Builder bindings
 
