@@ -180,7 +180,7 @@ All of these provide method `getSymbol()` to return symbol of an associated iden
  Here is a small example how to dump all function calls in condition:
 
 ```c++
-class FunctionCallDumper : public yaramod::DeepVisitor {
+class FunctionCallDumper : public yaramod::ObservingVisitor {
     public:
         void visit(FunctionCallExpression* expr) override {
             std::cout << "Function call: " << expr->getFunction()->getText() << '\n';
