@@ -338,7 +338,9 @@ Since Python does not support function overloading and library `pybind11` which 
 This is an example of `FunctionCallDumper` which we introduced in the [parsing of YARA files](https://github.com/avast-tl/yaramod/wiki/Parsing-YARA-files).
 
 ```python
-class FunctionCallDumper(yaramod.DeepVisitor):
+import yaramod
+
+class FunctionCallDumper(yaramod.ObservingVisitor):
     def visit_FunctionCallExpression(self, expr):
         print('Function call: {}'.format(expr.function.text))
         for arg in expr.arguments:
