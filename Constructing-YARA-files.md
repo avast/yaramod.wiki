@@ -16,6 +16,7 @@ These functions are basic building block for YARA expressions. You always want t
 * `intVal(val, [mult])` - represents signed integer with multiplier (default: `IntMultiplier::None`) (`intVal(10)`, `intVal(10, IntMultiplier::Kilobytes)`, `intVal(10, IntMultiplier::Megabytes)`)
 * `uintVal(val, [mult])` - represents unsigned integer with multiplier (default: `IntMultiplier::None`) (`intVal(10)`, `intVal(10, IntMultiplier::Kilobytes)`, `intVal(10, IntMultiplier::Megabytes)`)
 * `hexIntVal(val)` - represents hexadecimal integer (`hexIntVal(0x10)`)
+* `doubleVal(val)` - represents double floating-point value (`doubleVal(3.14)`)
 * `stringVal(str)` - represents string literal (`stringVal("Hello World!")`)
 * `boolVal(bool)` - represents boolean literal (`boolVal(true)`)
 * `id(id)` - represents single identifier with name `id` (`id("pe")`)
