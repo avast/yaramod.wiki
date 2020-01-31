@@ -20,3 +20,18 @@ shall become this:
     mutex(/def/)
 )
 ```
+However, both
+```
+(
+    mutex(/abc/) or /*comment*/
+    mutex(/def/)
+)
+```
+and
+```
+(
+    mutex(/abc/) or //comment
+    mutex(/def/)
+)
+```
+should stay the same
