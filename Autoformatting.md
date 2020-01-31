@@ -34,4 +34,14 @@ and
     mutex(/def/)
 )
 ```
-should stay the same
+should stay the same. Also, if there is an opening bracket after AND or OR, instead of putting a new-line right after the conjunction, make the bracket and it's closing bracket new-line-brackets
+```
+mutex(/abc/) or (mutex(/def/))
+```
+should become
+
+```
+mutex(/abc/) or (
+    mutex(/def/)
+)
+```
