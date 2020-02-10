@@ -26,7 +26,6 @@ In this case it would make sense to remove them. We need to find the fine line b
 # Implemented
 
 ### New line after conjunctions `and` and `or` ([#61](https://github.com/avast/yaramod/pull/61))
-Implemented in 
 
 We would like a new line after each and and or conjunction. Both
 
