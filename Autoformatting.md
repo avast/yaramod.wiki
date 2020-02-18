@@ -23,6 +23,36 @@ rule {
 
 In this case it would make sense to remove them. We need to find the fine line between what is desired and what is not. It could be based on frequency and placement of those blank lines. We don't need to hunt down every single edge case but at least make it usable for the regular cases.
 
+### Indenting comments inside rule sections
+
+Comments inside rule sections are left as they are and their indentation is not modified even though we've modified the indentation of strings. Example:
+
+```yara
+rule abc
+{
+    strings:
+                // Comments
+                $s01 = "Hello"
+    condition:
+        $s01
+}
+```
+
+would be formatted as 
+
+```yara
+rule abc
+{
+    strings:
+                // Comments
+        $s01 = "Hello"
+    condition:
+        $s01
+}
+```
+
+but it is desired to reindent the comment too.
+
 # Implemented
 
 ### New line after conjunctions `and` and `or` ([#61](https://github.com/avast/yaramod/pull/61))
