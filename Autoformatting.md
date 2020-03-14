@@ -4,7 +4,7 @@ Our autoformatter has been deployed, but it still needs some adjustments to suit
 
 # Staging area
 
-### Removing redundant blank lines
+### Removing redundant blank lines ([#77](https://github.com/avast/yaramod/pull/77))
 
 We keep blank lines in rules during autoformatting because we want to give rule writers some freedom in _logically grouping things together_. Therefore we don't strictly remove blank lines. However sometimes it is desirable like if you have rule
 
