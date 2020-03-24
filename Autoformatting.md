@@ -4,6 +4,8 @@ Our autoformatter has been deployed, but it still needs some adjustments to suit
 
 # Staging area
 
+# Implemented
+
 ### Removing redundant blank lines ([#77](https://github.com/avast/yaramod/pull/77))
 
 We keep blank lines in rules during autoformatting because we want to give rule writers some freedom in _logically grouping things together_. Therefore we don't strictly remove blank lines. However sometimes it is desirable like if you have rule
@@ -23,7 +25,7 @@ rule {
 
 In this case it would make sense to remove them. We need to find the fine line between what is desired and what is not. It could be based on frequency and placement of those blank lines. We don't need to hunt down every single edge case but at least make it usable for the regular cases.
 
-### Indenting comments inside rule sections
+### Indenting comments inside rule sections ([#81](https://github.com/avast/yaramod/pull/81))
 
 Comments inside rule sections are left as they are and their indentation is not modified even though we've modified the indentation of strings. Example:
 
@@ -52,8 +54,6 @@ rule abc
 ```
 
 but it is desired to reindent the comment too.
-
-# Implemented
 
 ### New line after conjunctions `and` and `or` ([#61](https://github.com/avast/yaramod/pull/61))
 
