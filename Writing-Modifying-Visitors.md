@@ -44,9 +44,6 @@ rule rule_with_added_metas
 		true
 }
 ```
-## Altering Strings
-
-TODO: ...
 
 ## The Conditions in Yaramod
 
@@ -64,6 +61,7 @@ Let now assume that we need to modify each `EqExpression` in the expression synt
 
 1.
 TODO: simple example
+
 2.
 ```
 class RegexpCaseInsesitiveAdder(yaramod.ModifyingVisitor):
