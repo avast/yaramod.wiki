@@ -44,5 +44,9 @@ rule rule_with_added_metas
 		true
 }
 ```
+## Altering strings
+
+TODO: ...
+
 ## Modifying rule conditions
 Let us now demonstrate how to alter conditions of yara-rules. Yaramod provides two kinds of Visitors enabling the user to observe or modify existing Expressions. This page is about more interesting modifying Visitors:
