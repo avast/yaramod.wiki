@@ -60,9 +60,6 @@ The `ModifyinVisitor` class defines a visit method for each derived `Expression`
 Let now assume that we need to modify each `EqExpression` in the expression syntax tree. We can do it by writing our own derived class of `ModifyingVisitor`. The new class will simply override the `visit(EqExpression* expr)` method.
 
 1.
-TODO: simple example
-
-2.
 ```
 class RegexpCaseInsesitiveAdder(yaramod.ModifyingVisitor):
             def add(self, yara_file: yaramod.YaraFile):
@@ -74,7 +71,7 @@ class RegexpCaseInsesitiveAdder(yaramod.ModifyingVisitor):
                 expr.exchange_tokens(output)
                 return output
 ```
-3.
+2.
 ```
 class EqModifyer(yaramod.ModifyingVisitor):
             def add(self, yara_file: yaramod.YaraFile):
