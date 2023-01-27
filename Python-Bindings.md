@@ -37,6 +37,7 @@ Python bindings provide easy and comfortable way how to use `yaramod` in your Py
 | `YaraFile::insertRule()` | `YaraFile.insert_rule()`     |
 | `YaraFile::removeRules()` | `YaraFile.remove_rules()`     |
 | `YaraFile::removeImports()` | `YaraFile.remove_imports()`     |
+| `YaraFile::getTokenStream()` | `YaraFile.tokenstream()`     |
 
 #### Rule
 | C++           | Python        |
@@ -330,6 +331,28 @@ Python bindings provide easy and comfortable way how to use `yaramod` in your Py
 | `jumpVaryingRange()`      | `jump_varying_range()` |
 | `jumpRange()`      | `jump_range()` |
 | `alt()`      | `alt()` |
+
+#### TokenStream
+| C++           | Python        |
+| ------------- | ------------- |
+| `empty()`     | `empty` |
+| `size()`      | `size` |
+| `front()`     | `front` |
+| `back()`      | `back` |
+| `getTokens()`      | `tokens` |
+| `getTokensAsText()`      | `tokens_as_text` |
+| `begin()`      | `begin` |
+| `end()`      | `end` |
+| `find()`      | `find()` |
+
+#### TokenIt
+| C++             | Python        |
+| --------------- | ------------- |
+| `*self`         | `value`       |
+| `++self`        | `increment()` |
+| `--self`        | `decrement()` |
+| `return ++self` | `next()`      |
+| `return --self` | `previous()`  |
 
 ### Visitor bindings
 
