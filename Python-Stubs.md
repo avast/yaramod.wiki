@@ -10,9 +10,9 @@
 
 # How to update bindings?
 - typing stubs must be updated manually
-- you can use `stubgen` to generate a reference file
-- from this file you can then adapt some relevant parts, but the `stubgen`
-  output cannot be used directly
+- you can use `stubgen` or `pyright` to generate a reference file
+- from this file you can then adopt some relevant parts, but the generated
+  output should not be used directly
 
 # Tests
 - currently we have a test setup that ensures that the file with stubs is valid
