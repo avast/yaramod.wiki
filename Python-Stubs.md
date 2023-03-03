@@ -6,7 +6,7 @@
 - it looks like that we can also generate stubs using
   [pyright](https://github.com/microsoft/pyright)
 - `pyright --createstub yaramod`
-- comparing the output of both tools, I think I like the `pyright` more
+- comparing the output of both tools, I think I like the `stubgen` more
 
 # How to update bindings?
 - typing stubs must be updated manually
